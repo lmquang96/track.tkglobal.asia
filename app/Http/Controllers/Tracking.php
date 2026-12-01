@@ -341,7 +341,6 @@ class Tracking extends Controller
                     }
                     $clickCode = $click->code;
                     $url = $this->tiktokService->createLinkTiktok($clickCode, $rootUrl);
-                    dd($url);
                     break;
 
                 case '5dd2f46fde33382a520f2851da6224c913e6e50c':
