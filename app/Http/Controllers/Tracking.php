@@ -351,6 +351,15 @@ class Tracking extends Controller
                     $url = "https://s.shopee.vn/an_redir?origin_link=$rootUrl&affiliate_id=17354160109&sub_id=$clickCode----";
                     break;
 
+                case '705843771c6bcc17a7885caada4f3ffeefac6168':
+                    // Vexere.com - CPS
+                    $rootUrl = $click->linkHistory->original_url;
+                    // $rootUrl = urlencode($rootUrl);
+                    $sep = stripos($rootUrl, "?") !== false ? "&" : "?";
+                    $clickCode = $click->code;
+                    $url = $rootUrl.$sep."utm_source=tkglobal&cid=$clickCode&aid=383";
+                    break;
+
                 default:
                     # code...
                     break;
