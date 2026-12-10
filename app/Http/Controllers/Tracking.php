@@ -57,8 +57,8 @@ class Tracking extends Controller
 
         $newClick = new Click();
         $newClick->code = bin2hex(random_bytes(20));
-        $newClick->agent = \Request::userAgent();
-        $newClick->ip = \Request::ip();
+        $newClick->agent = $request->userAgent();
+        $newClick->ip = $request->ip();
         $newClick->link_history_id = $storeHistory["id"];
 
         try {
@@ -76,7 +76,7 @@ class Tracking extends Controller
         // dd($oid, $aid, $url, $sub1, $sub2, $sub3, $sub4);
     }
 
-    public function index(string $code) {
+    public function index(Request $request, string $code) {
         $linkHistory = Cache::remember("link_histories_code_{$code}", now()->addMinutes(60), function() use ($code) {
             return LinkHistory::where('code', $code)->first();
         });
@@ -89,8 +89,8 @@ class Tracking extends Controller
         
         $newClick = new Click();
         $newClick->code = bin2hex(random_bytes(20));
-        $newClick->agent = \Request::userAgent();
-        $newClick->ip = \Request::ip();
+        $newClick->agent = $request->userAgent();
+        $newClick->ip = $request->ip();
         $newClick->link_history_id = $linkHistory->id;
 
         try {
@@ -104,7 +104,7 @@ class Tracking extends Controller
         }
     }
 
-    private function redirectTracking($click) {
+    private function redirectTracking(Click $click) {
         $id = $click->linkHistory->campaign->code;
         $setupRediect = SetupRedirect::where('campaign_code', $id)->first();
         $rootUrl = $click->linkHistory->original_url;
@@ -360,6 +360,14 @@ class Tracking extends Controller
                     $url = $rootUrl.$sep."utm_source=tkglobal&cid=$clickCode&aid=383";
                     break;
 
+                case '28145f9cb88df8719eabdb9bf9e611f7ae809fe0':
+                    // Tiqets CPS
+                    $rootUrl = $click->linkHistory->original_url;
+                    $rootUrl = urlencode($rootUrl);
+                    $clickCode = $click->code;
+                    $url = "https://tp.media/r?campaign_id=89&marker=637824&p=2074&sub_id=$clickCode&trs=423412&u=$rootUrl";
+                    break;
+
                 default:
                     # code...
                     break;
@@ -369,27 +377,27 @@ class Tracking extends Controller
         return redirect()->to($url)->send();
     }
 
-    public function involveTracking($click, $id) {
+    public function involveTracking(Click $click, string $id) {
         $rootUrl = $click->linkHistory->original_url;
         $clickCode = $click->code;
         $url = "https://invl.me/$id?aff_sub=".$clickCode."&url=".urlencode($rootUrl);
         return $url;
     }
 
-    public function goodaffTracking($click, $id) {
+    public function goodaffTracking(Click $click, string $id) {
         $clickCode = $click->code;
         $url = "https://affilink.eu/$id/ni80lej1id?s1=$clickCode";
         return $url;
     }
 
-    public function travelpayoutsTracking($click, $id, $rootUrl) {
+    public function travelpayoutsTracking(Click $click, string $id, string $rootUrl) {
         $clickCode = $click->code;
         $targetUrl = urlencode($rootUrl);
         $url = "https://tp.media/r?marker=637824.$clickCode&trs=429275&p=8645&u=$targetUrl&campaign_id=$id";
         return $url;
     }
 
-    public function rakutenTracking($click, $id, $rootUrl) {
+    public function rakutenTracking(Click $click, string $id, string $rootUrl) {
         $clickCode = $click->code;
         $targetUrl = urlencode($rootUrl);
         $url = "https://click.linksynergy.com/deeplink?id=4NWxxzm0NaQ&mid=$id&murl=$targetUrl&u1=$clickCode";
