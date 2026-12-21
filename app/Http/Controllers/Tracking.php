@@ -61,6 +61,16 @@ class Tracking extends Controller
         $newClick->ip = $request->ip();
         $newClick->link_history_id = $storeHistory["id"];
 
+        $referer = $request->headers->get('referer');
+
+        $refererHost = null;
+        if ($referer) {
+            $host = parse_url($referer, PHP_URL_HOST);
+            $refererHost = $host ? strtolower($host) : null;
+
+            Log::info('Log click: ' . $aid . ' | ' . $sub1 . ' | ' . $referer . ' | ' . $refererHost);
+        }
+
         try {
             $newClick->save();
 
