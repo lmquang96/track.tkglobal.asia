@@ -405,6 +405,8 @@ class Tracking extends Controller
         $targetUrl = urlencode($rootUrl);
         $url = "https://tp.media/r?marker=637824.$clickCode&trs=429275&p=8645&u=$targetUrl&campaign_id=$id";
         return $url;
+
+        // 
     }
 
     public function rakutenTracking(Click $click, string $id, string $rootUrl) {
