@@ -403,7 +403,7 @@ class Tracking extends Controller
     public function travelpayoutsTracking(Click $click, string $id, string $rootUrl) {
         $clickCode = $click->code;
         $targetUrl = urlencode($rootUrl);
-        $url = "https://tp.media/r?marker=637824.$clickCode&trs=429275&p=8645&u=$targetUrl&campaign_id=$id";
+        $url = "https://tp.media/r?campaign_id=$id&marker=637824&p=9123&sub_id=$clickCode&trs=429275&u=$targetUrl";
         return $url;
 
         // 
