@@ -127,7 +127,7 @@ class Tracking extends Controller
                 $url = self::goodaffTracking($click, $setupRediect['platform_id']);
             }
             if ($setupRediect['platform'] == 'travelpayouts') {
-                $url = self::travelpayoutsTracking($click, $setupRediect['platform_id'], $rootUrl);
+                $url = self::travelpayoutsTracking($click, $setupRediect['platform_id'], $setupRediect['pid'], $rootUrl);
             }
             if ($setupRediect['platform'] == 'rakuten') {
                 $url = self::rakutenTracking($click, $setupRediect['platform_id'], $rootUrl);
@@ -400,10 +400,10 @@ class Tracking extends Controller
         return $url;
     }
 
-    public function travelpayoutsTracking(Click $click, string $id, string $rootUrl) {
+    public function travelpayoutsTracking(Click $click, string $id, string $pid, string $rootUrl) {
         $clickCode = $click->code;
         $targetUrl = urlencode($rootUrl);
-        $url = "https://tp.media/r?campaign_id=$id&marker=637824&p=9123&sub_id=$clickCode&trs=429275&u=$targetUrl";
+        $url = "https://tp.media/r?campaign_id=$id&marker=637824&p=$pid&sub_id=$clickCode&trs=429275&u=$targetUrl";
         return $url;
 
         // 
